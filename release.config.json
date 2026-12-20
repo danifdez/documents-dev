@@ -27,7 +27,7 @@
     },
     "llamaCpp": {
       "repository": "https://github.com/ggml-org/llama.cpp.git",
-      "revision": "171527522610996f5f0acf12334e185156ca8f44"
+      "revision": "7b923e60af99239b876f33c192b736623ab573cf"
     }
   },
   "builders": {
