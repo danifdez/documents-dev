@@ -28,7 +28,7 @@ docker compose logs database
 
 ## Vector Storage (pgvector)
 
-Document embeddings (semantic search and RAG) live in PostgreSQL via the `vector` (pgvector) extension — there is no separate vector service. Embeddings are E5 multilingual vectors (384 dimensions, cosine distance) stored across two tables, each scoped to a different domain for physical isolation:
+Document embeddings (semantic search and RAG) live in PostgreSQL via the `vector` (pgvector) extension — there is no separate vector service. Embeddings are multilingual E5 Base (`intfloat/multilingual-e5-base`) vectors (768 dimensions, cosine distance) stored across two tables, each scoped to a different domain for physical isolation:
 
 | Table | Scope |
 |-------|-------|
@@ -39,6 +39,9 @@ The extension and tables are created by a Backend TypeORM migration
 (`CreateVectorTables`), following the migration-first schema rule. Backend is
 their only application owner: Models receives bounded snapshots and returns
 attempt-scoped output artifacts, which Backend validates before persisting.
+
+The migration to E5 Base clears the existing embedding indexes because their
+vectors are incompatible with the new model.
 
 ## Shared Document Storage
 
